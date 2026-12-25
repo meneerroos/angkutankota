@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Angkutan Kota · Ambon</title>
+<meta name="description" content="Rijd een angkot door Ambon. Een klein browserspel van Meneer Roos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="loading">
+  <div class="title">ANGKUTAN KOTA</div>
+  <div class="sub">Ambon wordt gebouwd…</div>
+  <div class="track"><div id="bar"></div></div>
+</div>
+
+<div id="start" class="hidden">
+  <div class="card">
+    <div class="title">ANGKUTAN KOTA</div>
+    <div class="sub">Rijd je angkot een rondje door Ambon.</div>
+    <ul>
+      <li><b>W A S D</b> of <b>pijltjes</b> om te rijden</li>
+      <li><b>Spatie</b> is de handrem</li>
+      <li><b>Muis slepen</b> om rond te kijken, <b>scrollen</b> om te zoomen</li>
+      <li>Stop bij mensen die <b>zwaaien</b>. Breng ze naar hun bestemming en verdien rupiah.</li>
+      <li>Niet botsen en niemand aanrijden, dat kost geld.</li>
+    </ul>
+    <button id="startBtn">Rijden</button>
+    <div class="note">Testversie · druk op T om de tijd vooruit te zetten</div>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="brand">ANGKUTAN KOTA <span>Ambon</span> <span id="time">☀</span></div>
+  <div id="panel">
+    <div id="money">Rp 0</div>
+    <div class="row">Passagiers <b id="seats">0/8</b></div>
+    <ul id="dests"></ul>
+  </div>
+  <div id="toast"></div>
+  <div id="bubbles"></div>
+  <canvas id="minimap" width="220" height="190"></canvas>
+  <div id="speedo"><span id="speed">0</span><small>km/u</small></div>
+  <div id="pad">
+    <div class="steer"><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></div>
+    <div class="pedals"><button data-k="ArrowDown">rem</button><button data-k="ArrowUp">gas</button></div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

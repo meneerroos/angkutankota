@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #9fb6c4; font-family: 'Roboto Condensed', Arial, sans-serif; color: #1e1e1c; -webkit-user-select: none; user-select: none; }
+#game canvas { display: block; touch-action: none; cursor: grab; }
+#game canvas:active { cursor: grabbing; }
+.hidden { display: none !important; }
+
+.title { font-weight: 700; font-size: 44px; letter-spacing: 0.06em; }
+.sub { font-size: 18px; margin-top: 6px; }
+
+#loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #b4d236; transition: opacity .6s; z-index: 10; }
+#loading.done { opacity: 0; pointer-events: none; }
+.track { width: 260px; height: 8px; background: rgba(0,0,0,.15); margin-top: 22px; }
+#bar { height: 100%; width: 0; background: #1e1e1c; transition: width .3s; }
+
+#start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 9; background: rgba(30,30,28,.25); }
+.card { background: #f5e8da; padding: 32px 36px; max-width: 420px; width: calc(100% - 40px); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.card .title { font-size: 36px; }
+.card ul { padding-left: 18px; margin: 20px 0; line-height: 1.7; font-size: 17px; }
+.card button { font: inherit; font-weight: 700; font-size: 20px; letter-spacing: .05em; background: #1e1e1c; color: #b4d236; border: 0; padding: 12px 28px; cursor: pointer; }
+.card button:hover { background: #333; }
+.note { font-size: 14px; color: #6b665e; margin-top: 16px; }
+
+#brand { position: fixed; top: 16px; left: 18px; font-weight: 700; font-size: 20px; letter-spacing: .06em; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+#brand span { font-weight: 400; opacity: .85; margin-left: 6px; }
+#minimap { position: fixed; top: 14px; right: 14px; width: 220px; height: 190px; background: rgba(106,108,68,.7); border: 3px solid rgba(255,255,255,.8); }
+#speedo { position: fixed; left: 18px; bottom: 16px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.5); font-weight: 700; }
+#speed { font-size: 56px; line-height: 1; }
+#speedo small { font-size: 18px; margin-left: 6px; font-weight: 400; }
+
+#pad { display: none; }
+body.touch #pad { display: flex; position: fixed; inset: auto 0 18px 0; justify-content: space-between; padding: 0 16px; pointer-events: none; }
+body.touch #speedo { bottom: auto; top: 50px; }
+#pad div { display: flex; gap: 12px; pointer-events: auto; }
+#pad button { width: 76px; height: 76px; border-radius: 50%; border: 0; background: rgba(255,255,255,.75); font: 700 22px 'Roboto Condensed', sans-serif; color: #1e1e1c; touch-action: none; }
+#pad button:active { background: #b4d236; }
+@media (max-width: 600px) { #minimap { width: 140px; height: 121px; } .title { font-size: 34px; } }
+
+#time { margin-left: 8px; font-weight: 400; }
+#panel { position: fixed; top: 48px; left: 18px; background: rgba(245,232,218,.92); padding: 12px 16px; min-width: 210px; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+#money { font-size: 30px; font-weight: 700; }
+#money.neg { color: #b5121b; }
+#panel .row { font-size: 16px; margin-top: 2px; }
+#dests { list-style: none; padding: 0; margin: 8px 0 0; font-size: 16px; border-top: 1px solid rgba(0,0,0,.15); padding-top: 6px; }
+#dests li { padding: 2px 0; }
+#dests li::before { content: '● '; color: #e0a800; }
+#dests li.empty { color: #6b665e; }
+#dests li.empty::before { content: ''; }
+#toast { position: fixed; top: 18%; left: 50%; transform: translate(-50%, -10px); background: #1e1e1c; color: #fff; padding: 10px 18px; font-size: 20px; font-weight: 700; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#toast.good { background: #1f6b4a; }
+#toast.bad { background: #b5121b; }
+.bubble { position: fixed; transform: translate(-50%, -100%); background: #fff; color: #1e1e1c; padding: 5px 10px; font-weight: 700; font-size: 16px; border-radius: 12px; white-space: nowrap; pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.bubble::after { content: ''; position: absolute; left: 50%; bottom: -7px; margin-left: -6px; border: 7px solid transparent; border-top-color: #fff; border-bottom: 0; }
+@media (max-width: 600px) { #panel { min-width: 0; padding: 8px 12px; } #money { font-size: 22px; } #toast { font-size: 16px; white-space: normal; max-width: 90%; } }
